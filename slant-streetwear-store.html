@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="متجر ملابس ستريت وير وأوفر سايز" />
+  <title>SLANT — Streetwear Store</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+    :root{--bg:#f4f2ed;--ink:#171717;--muted:#777;--lime:#d7ff43;--line:#dedbd3}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Arial,sans-serif}
+    button,a{font:inherit} button{cursor:pointer}
+    .announcement{background:var(--lime);text-align:center;padding:8px;font-size:12px;font-weight:800;letter-spacing:.4px}
+    header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f4f2edee;backdrop-filter:blur(12px);z-index:5}
+    .logo{font-size:29px;font-weight:900;letter-spacing:-2px;text-decoration:none;color:var(--ink)}
+    nav{display:flex;gap:27px}nav a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
+    .cart-btn{border:1px solid var(--ink);background:transparent;padding:9px 15px;border-radius:3px;font-weight:800}
+    .hero{margin:24px 5% 65px;min-height:480px;background:#20221e;color:white;position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:6%}
+    .hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff25;border-radius:50%;left:12%;top:8%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+    .hero-copy{position:relative;z-index:1}.eyebrow{font-size:12px;color:var(--lime);font-weight:800;letter-spacing:2px}
+    h1{font-size:clamp(48px,7vw,88px);line-height:1.05;margin:15px 0;font-weight:900;letter-spacing:-3px}
+    .hero p{color:#c8c8c2;max-width:390px;line-height:1.9;font-size:14px}
+    .primary{display:inline-block;background:var(--lime);color:#111;text-decoration:none;padding:13px 25px;font-weight:900;margin-top:18px;border:0}
+    .hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
+    .shirt{width:min(280px,75%);aspect-ratio: .78;background:linear-gradient(145deg,#deded8,#8b8c83);clip-path:polygon(27% 0,40% 8%,60% 8%,73% 0,100% 18%,84% 42%,73% 34%,77% 100%,23% 100%,27% 34%,16% 42%,0 18%);filter:drop-shadow(15px 20px 20px #0008);display:grid;place-items:center;color:#252525;font-size:28px;font-weight:900;letter-spacing:-2px;transform:rotate(-7deg)}
+    section{padding:0 6%;margin-bottom:75px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}
+    .section-head h2{font-size:32px;margin:0;font-weight:900}.section-head p{margin:0;color:var(--muted);font-size:13px}
+    .filters{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.filter{background:transparent;border:1px solid var(--line);padding:7px 16px;font-size:12px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{min-width:0}.product-img{height:320px;background:#e5e2da;position:relative;display:grid;place-items:center;overflow:hidden}
+    .product-img .shirt{width:175px;filter:drop-shadow(9px 13px 12px #0003);transform:rotate(0);transition:.3s}
+    .product:hover .product-img .shirt{transform:rotate(-5deg) scale(1.06)}
+    .tag{position:absolute;top:13px;right:13px;background:var(--lime);padding:4px 9px;font-size:10px;font-weight:900}
+    .product-info{display:flex;justify-content:space-between;gap:10px;padding:12px 2px}.product-info h3{font-size:14px;margin:0 0 4px}.product-info p{font-size:12px;color:var(--muted);margin:0}.price{font-weight:900;font-size:14px;white-space:nowrap}
+    .add{width:100%;padding:10px;background:transparent;border:1px solid var(--ink);font-size:12px;font-weight:800}.add:hover{background:var(--ink);color:white}
+    .story{background:var(--lime);padding:55px 7%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .story h2{font-size:42px;line-height:1.2;margin:0;font-weight:900}.story p{line-height:2;font-size:14px;max-width:500px}
+    footer{background:#171717;color:white;padding:40px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer p{color:#aaa;font-size:12px}
+    .overlay{display:none;position:fixed;inset:0;background:#0008;z-index:9}.overlay.show{display:block}
+    .cart-panel{position:fixed;top:0;left:0;height:100%;width:min(420px,92vw);background:var(--bg);z-index:10;padding:25px;transform:translateX(-105%);transition:.25s;overflow:auto}
+    .cart-panel.open{transform:translateX(0)}.cart-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+    .cart-top h2{margin:0}.close{background:none;border:0;font-size:25px}.cart-item{display:flex;justify-content:space-between;gap:10px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .qty{display:flex;align-items:center;gap:8px}.qty button{width:24px;height:24px;border:1px solid var(--line);background:transparent}
+    .cart-total{display:flex;justify-content:space-between;font-weight:900;margin:22px 0}
+    .checkout{display:block;text-align:center;background:var(--ink);color:white;text-decoration:none;padding:13px;font-weight:800}
+    .empty{color:var(--muted);text-align:center;padding:40px 0}
+    @media(max-width:750px){header{padding:0 4%;height:65px}nav{display:none}.hero{margin:15px 3% 45px;grid-template-columns:1fr;min-height:620px;text-align:center;padding:35px 20px}.hero p{margin:auto}.hero-art{margin-top:20px}.hero:after{left:15%;top:42%;width:300px;height:300px}section{padding:0 4%;margin-bottom:50px}.products{grid-template-columns:repeat(2,1fr);gap:12px}.product-img{height:230px}.product-img .shirt{width:135px}.section-head h2{font-size:25px}.section-head p{display:none}.story{grid-template-columns:1fr;padding:35px 7%}.story h2{font-size:34px}}
+    @media(max-width:420px){.products{grid-template-columns:1fr 1fr}.product-img{height:190px}.product-img .shirt{width:115px}.product-info h3{font-size:12px}.price{font-size:12px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING ON ORDERS OVER 1500 EGP — FIRST DROP</div>
+  <header>
+    <a class="logo" href="#">FORM<span style="color:#9dbd16">.</span></a>
+    <nav><a href="#shop">SHOP ALL</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></nav>
+    <button class="cart-btn" onclick="openCart()">BAG (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">THE FIRST DROP / 001</div>
+        <h1>WEAR<br>YOUR<br>OWN SLANT.</h1>
+        <p>قطع أساسية بتصميم واسع، تفاصيل بسيطة، وشخصية واضحة. معمولين عشان تلبسهم بطريقتك.</p>
+        <a class="primary" href="#shop">SHOP THE DROP ↙</a>
+      </div>
+      <div class="hero-art"><div class="shirt">SLANT.</div></div>
+    </div>
+
+    <section id="shop">
+      <div class="section-head"><div><p>CURATED FOR EVERYDAY</p><h2>THE DROP 001</h2></div><p>OVERSIZED FIT / UNISEX</p></div>
+      <div class="filters">
+        <button class="filter active" onclick="filterProducts('all',this)">ALL</button>
+        <button class="filter" onclick="filterProducts('tees',this)">T-SHIRTS</button>
+        <button class="filter" onclick="filterProducts('new',this)">NEW ARRIVALS</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="story" id="story">
+      <div><p class="eyebrow" style="color:#222">LESS, BUT BETTER.</p><h2>BUILT FOR<br>YOUR EVERYDAY.</h2></div>
+      <div><p>إحنا مؤمنين إن الستايل مش محتاج يكون معقد. بنركز على الـ fit والخامة والتفاصيل اللي تفرق، عشان كل قطعة تبقى سهلة في اللبس والتنسيق.</p><p><b>SLANT — Cairo, Egypt.</b></p></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div><a class="logo" style="color:white" href="#">SLANT.</a><p>EVERYDAY UNISLANT. YOUR OWN SLANT.</p></div>
+    <div><b>CONTACT</b><p>Instagram: @yourbrand</p><p>WhatsApp: +20 100 000 0000</p></div>
+    <div><b>INFO</b><p>Shipping & Returns</p><p>Size Guide</p></div>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-top"><h2>YOUR BAG</h2><button class="close" onclick="closeCart()">×</button></div>
+    <div id="cart-items"></div>
+    <div class="cart-total"><span>TOTAL</span><span id="cart-total">0 EGP</span></div>
+    <a class="checkout" id="checkout" href="#" target="_blank">ORDER VIA WHATSAPP</a>
+    <p style="font-size:11px;color:#777;line-height:1.8">دي نسخة تجريبية: الطلب بيتبعت على واتساب، ومفيش دفع إلكتروني أو إدارة مخزون حقيقية لسه.</p>
+  </aside>
+
+  <script>
+    // عدّل المنتجات والأسعار والمقاسات من هنا
+    const products = [
+      {id:1,name:"CORE OVERSIZED TEE",color:"OFF WHITE",price:550,category:"tees",new:true,shirt:"#e5e1d6",print:"SLANT."},
+      {id:2,name:"DAILY BOX TEE",color:"WASHED BLACK",price:590,category:"tees",new:true,shirt:"#353633",print:"NO RULES"},
+      {id:3,name:"STUDIO OVERSIZED",color:"STONE GREY",price:575,category:"tees",new:false,shirt:"#999b96",print:"STUDIO"},
+      {id:4,name:"ESSENTIAL TEE",color:"OLIVE",price:550,category:"tees",new:false,shirt:"#656b4e",print:"SLANT."},
+      {id:5,name:"TYPE GRAPHIC TEE",color:"BLACK",price:620,category:"tees",new:true,shirt:"#252525",print:"TYPE 01"},
+      {id:6,name:"MINIMAL BOX TEE",color:"SAND",price:560,category:"tees",new:false,shirt:"#b9a98d",print:"DAILY"}
+    ];
+    let cart = JSON.parse(localStorage.getItem("slantCart") || "[]");
+    const egp = n => n.toLocaleString("en-US") + " EGP";
+    function renderProducts(list=products){
+      document.getElementById("products").innerHTML=list.map(p=>`
+        <article class="product">
+          <div class="product-img"><span class="tag">${p.new?"NEW DROP":"ESSENTIAL"}</span>
+            <div class="shirt" style="background:linear-gradient(145deg,${p.shirt},#777);color:${p.shirt==="#252525"||p.shirt==="#353633"?"#eee":"#222"}">${p.print}</div>
+          </div>
+          <div class="product-info"><div><h3>${p.name}</h3><p>${p.color} · OVERSIZED</p></div><div class="price">${egp(p.price)}</div></div>
+          <button class="add" onclick="addToCart(${p.id})">ADD TO BAG +</button>
+        </article>`).join("");
+    }
+    function filterProducts(type,btn){
+      document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+      renderProducts(type==="new"?products.filter(p=>p.new):type==="tees"?products.filter(p=>p.category==="tees"):products);
+    }
+    function saveCart(){localStorage.setItem("slantCart",JSON.stringify(cart));renderCart()}
+    function addToCart(id){let item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});saveCart();openCart()}
+    function changeQty(id,delta){let item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);saveCart()}
+    function renderCart(){
+      document.getElementById("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+      const items=document.getElementById("cart-items");
+      if(!cart.length){items.innerHTML='<div class="empty">YOUR BAG IS EMPTY</div>';document.getElementById("cart-total").textContent=egp(0);document.getElementById("checkout").href="#";return}
+      items.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="cart-item"><div><b>${p.name}</b><br><small>${egp(p.price)}</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div>`}).join("");
+      let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+      document.getElementById("cart-total").textContent=egp(total);
+      const msg=cart.map(x=>{let p=products.find(p=>p.id===x.id);return `${p.name} (${p.color}) x${x.qty} - ${egp(p.price*x.qty)}`}).join("\n");
+      const phone="201000000000"; // غيّر الرقم لرقم واتساب البراند بصيغة دولية بدون +
+      document.getElementById("checkout").href=`https://wa.me/${phone}?text=${encodeURIComponent("Hello! I want to order:\n"+msg+"\nTotal: "+egp(total))}`;
+    }
+    function openCart(){document.getElementById("cart-panel").classList.add("open");document.getElementById("overlay").classList.add("show")}
+    function closeCart(){document.getElementById("cart-panel").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+    renderProducts();renderCart();
+  </script>
+</body>
+</html>
